@@ -5,31 +5,32 @@ import type { Gif } from '../interfaces/gif.interface';
 export const useGifs = () => {
   const [previousTerms, setPreviousTerms] = useState<string[]>([]);
     const [gifs, setGifs] = useState<Gif[]>([]);
-  
-    const handleTermClicked = (term: string) => {
-      handleSearch(term);
-    };
-  
-    const handleSearch = async (raw: string = "") => {
-      if (!raw.trim()) return;
-  
-      const query = raw.trim().toLowerCase();
-      if (previousTerms.includes(query)) return;
-  
-      setPreviousTerms((prev) => [query, ...prev].slice(0, 8));
-  
-      try {
-        const results = await getGifsByQuery(query);
-        setGifs(results);                          // <--- guardar gifs
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      } catch (e) {
-        console.warn("No se pudieron obtener gifs para:", query);
+
+    const gifsCache: Record<string, Gif[]> = {};
+
+    const handleTermClicked = async (term: string) => {
+      if (gifsCache[term]) {
+        setGifs(gifsCache[term]);
+        return;
       }
     };
-  
-  
-  
-  
+
+    const handleSearch = async (raw: string = "") => {
+      if (!raw.trim()) return;
+
+      const query = raw.trim().toLowerCase();
+      if (previousTerms.includes(query)) return;
+
+      setPreviousTerms((prev) => [query, ...prev].slice(0, 8));
+
+        const gifs = await getGifsByQuery(query);
+        setGifs(gifs);
+        gifsCache[query] = gifs;
+    };
+
+
+
+
     return {
         //Properties
         gifs,
