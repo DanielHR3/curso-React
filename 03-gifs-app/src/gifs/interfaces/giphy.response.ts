@@ -5,7 +5,7 @@ export interface GiphyResponse {
 }
 
 export interface GiphyGif {
-  type: Type;
+  type: keyof typeof Type;
   id: string;
   url: string;
   slug: string;
@@ -15,7 +15,7 @@ export interface GiphyGif {
   username: Username;
   source: string;
   title: string;
-  rating: Rating;
+  rating: keyof typeof Rating;
   content_url: string;
   source_tld: string;
   source_post_url: string;
@@ -100,15 +100,15 @@ export interface Looping {
   mp4: string;
 }
 
-export enum Rating {
-  G = "g",
-  PG = "pg",
-  PG13 = "pg-13",
-}
+export const Rating = {
+  G: "g",
+  PG: "pg",
+  PG13: "pg-13",
+};
 
-export enum Type {
-  GIF = "gif",
-}
+export const Type = {
+  GIF: "gif",
+};
 
 export interface User {
   avatar_url: string;
